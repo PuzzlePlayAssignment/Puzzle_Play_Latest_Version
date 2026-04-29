@@ -1,0 +1,128 @@
+/* =========================================
+   GUESS.CSS
+========================================= */
+
+.guess-game {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+.guess-game h3 {
+    margin-bottom: var(--space-sm);
+    color: var(--color-guess);
+}
+
+.guess-info {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+}
+
+.guess-game input {
+    width: 100%;
+    max-width: 240px;
+    padding: var(--space-sm);
+    margin: var(--space-md) auto;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-align: center;
+    font-size: var(--font-size-lg);
+}
+
+.guess-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-top: var(--space-md);
+}
+
+.guess-message {
+    margin-top: var(--space-md);
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+}
+
+.guess-message.success {
+    color: var(--color-success);
+}
+
+.guess-message.error {
+    color: var(--color-error);
+}
+
+.guess-message.warning {
+    color: var(--color-warning);
+}
+
+.guess-result {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+    border: var(--border-width) solid var(--color-border);
+}
+
+.guess-result h3 {
+    margin-bottom: var(--space-sm);
+}
+
+.guess-result.win {
+    border-color: var(--color-success);
+}
+
+.guess-result.lose {
+    border-color: var(--color-error);
+}
+
+.guess-result.win h3 {
+    color: var(--color-success);
+}
+
+.guess-result.lose h3 {
+    color: var(--color-error);
+}
+
+.guess-level-box {
+    margin: var(--space-md) auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: 320px;
+    text-align: left;
+}
+
+.guess-level-box label {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-muted);
+}
+
+.guess-level-box select {
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+}
+
+.guess-result-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-top: var(--space-md);
+}

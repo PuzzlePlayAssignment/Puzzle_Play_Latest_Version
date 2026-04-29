@@ -1,0 +1,47 @@
+/* =========================================
+   CARDS.CSS
+========================================= */
+
+.card,
+.game-card,
+.feature-box {
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+/* Hover effect */
+.card:hover,
+.game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Game cards grid */
+.games-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-lg);
+}
+
+/* Game card text */
+.game-card h3 {
+    margin-bottom: var(--space-sm);
+}
+
+.game-card p {
+    font-size: var(--font-size-sm);
+}
+
+/* Feature boxes */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    text-align: center;
+}

@@ -1,0 +1,61 @@
+/* =========================================
+   LEADERBOARD.CSS
+========================================= */
+
+#leaderboardSection {
+    padding: var(--space-lg);
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: var(--space-md);
+    border-collapse: collapse;
+
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Header */
+thead {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+th {
+    text-align: left;
+    padding: var(--space-sm);
+    font-size: var(--font-size-sm);
+}
+
+/* Body */
+td {
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Zebra rows */
+tbody tr:nth-child(even) {
+    background: var(--color-surface-soft);
+}
+
+/* Dark mode fix */
+[data-theme="dark"] tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Hover */
+tbody tr:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Clear button */
+#clearLeaderboardBtn {
+    margin-top: var(--space-md);
+}

@@ -1,0 +1,20 @@
+/* =========================================
+   FOOTER.CSS
+========================================= */
+
+footer {
+    margin-top: var(--space-xxl);
+    padding: var(--space-md);
+
+    text-align: center;
+    font-size: var(--font-size-sm);
+
+    background: var(--color-surface);
+    border-top: var(--border-width) solid var(--color-border);
+
+    color: var(--color-text-muted);
+}
+
+footer p {
+    margin: 0;
+}

@@ -1,0 +1,68 @@
+/* =========================================
+   MODALS.CSS
+========================================= */
+
+/* Overlay */
+.modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: var(--transition);
+    z-index: var(--z-modal);
+}
+
+/* Active modal */
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Content */
+.modal-content {
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 400px;
+
+    box-shadow: var(--shadow-lg);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    text-align: center;
+}
+
+/* Inputs */
+.modal-content input {
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    border: var(--border-width) solid var(--color-border);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* Actions */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+/* Dark overlay stronger */
+[data-theme="dark"] .modal {
+    background: rgba(0, 0, 0, 0.7);
+}

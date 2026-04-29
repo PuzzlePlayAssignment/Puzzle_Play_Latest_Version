@@ -1,0 +1,299 @@
+/* =========================================
+   MAIN.CSS
+   Central stylesheet
+========================================= */
+
+/* ===== BASE ===== */
+@import url("./base/reset.css");
+@import url("./base/variables.css");
+@import url("./base/typography.css");
+
+/* ===== LAYOUT ===== */
+@import url("./layout/grid.css");
+@import url("./layout/header.css");
+@import url("./layout/navigation.css");
+@import url("./layout/footer.css");
+
+/* ===== COMPONENTS ===== */
+@import url("./components/buttons.css");
+@import url("./components/cards.css");
+@import url("./components/modals.css");
+@import url("./components/leaderboard.css");
+
+/* ===== GAMES ===== */
+@import url("./games/guess.css");
+@import url("./games/math.css");
+@import url("./games/memory.css");
+@import url("./games/pattern.css");
+@import url("./games/chess.css");
+
+
+/* =========================================
+   GLOBAL UTILITIES
+========================================= */
+
+.hidden {
+    display: none !important;
+}
+
+section {
+    padding: var(--space-lg);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: background var(--transition), color var(--transition);
+}
+
+#mainContent {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: var(--space-md);
+}
+
+#currentGameTitle {
+    text-align: center;
+    margin-bottom: var(--space-md);
+}
+
+
+/* =========================================
+   COMMON GAME UI
+========================================= */
+
+.game-title {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+}
+
+.game-score {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.game-feedback {
+    margin-top: var(--space-md);
+    font-weight: var(--font-weight-bold);
+    min-height: 24px;
+    color: var(--color-text);
+}
+
+
+/* =========================================
+   HOME SECTION
+========================================= */
+
+.home {
+    padding: 60px 20px;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Hero */
+.hero {
+    margin-bottom: var(--space-xl);
+}
+
+.hero-title {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--color-text);
+}
+
+.hero-title span {
+    background: linear-gradient(
+        45deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    padding: 12px 25px;
+    font-size: var(--font-size-base);
+    border-radius: var(--radius-round);
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(
+        45deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+    color: var(--color-text-light);
+
+    transition: var(--transition);
+}
+
+.hero-btn:hover {
+    transform: scale(1.08);
+    opacity: 0.95;
+}
+
+
+/* =========================================
+   GAME PREVIEW CARDS
+========================================= */
+
+.games-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-lg);
+    margin-top: 60px;
+}
+
+.game-card {
+    padding: 25px;
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+
+    cursor: pointer;
+    text-align: center;
+
+    animation: gameFadeIn 0.4s ease;
+    transition: var(--transition);
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+}
+
+.game-card h3 {
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+}
+
+.game-card p {
+    color: var(--color-text-muted);
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.features {
+    margin-top: 70px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-lg);
+}
+
+.feature-box {
+    padding: 20px;
+    border-radius: var(--radius-lg);
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+.feature-box:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* =========================================
+   MODAL SAFETY OVERRIDE
+   Keeps JS .active system working
+========================================= */
+
+.modal {
+    display: none;
+}
+
+.modal.active {
+    display: flex;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes gameFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    #mainContent {
+        padding: var(--space-sm);
+    }
+
+    .home {
+        padding: 40px 12px;
+    }
+
+    .hero-title {
+        font-size: var(--font-size-xxl);
+    }
+
+    .games-preview,
+    .features {
+        gap: var(--space-md);
+    }
+}
