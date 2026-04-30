@@ -79,6 +79,8 @@ function startGame() {
     updateDisplay();
 
     playStart();
+
+    setTimeout(startRound, 600);
 }
 
 /* ================= MAIN UI ================= */
@@ -103,20 +105,16 @@ function renderGame() {
             </div>
 
             <div class="pattern-actions">
-                <button id="nextPatternBtn">Next</button>
                 <button id="restartPatternBtn" class="secondary">Restart</button>
             </div>
 
             <div id="patternMessage" class="pattern-message">
-                Press Next to begin.
+                Starting...
             </div>
 
             <div id="patternResult" class="pattern-result hidden"></div>
         </div>
     `;
-
-    currentContainer.querySelector("#nextPatternBtn")
-        .addEventListener("click", startRound);
 
     currentContainer.querySelector("#restartPatternBtn")
         .addEventListener("click", restartGame);
@@ -130,7 +128,7 @@ function renderGame() {
 /* ================= GAME FLOW ================= */
 
 function startRound() {
-    if (gameOver || acceptingInput === true) return;
+    if (gameOver || acceptingInput || !gameStarted) return;
 
     playerSequence = [];
     acceptingInput = false;
@@ -212,7 +210,9 @@ function handlePadClick(colour) {
             return;
         }
 
-        setMessage(`Correct! +${bonus} bonus`);
+        setMessage(`Correct! +${bonus} bonus. Next level starting...`);
+
+        setTimeout(startRound, 1000);
     }
 }
 
